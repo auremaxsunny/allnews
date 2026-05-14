@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australian Property After Tax Reform: 4 Future Trends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* =========================================
+           1. CORE VARIABLES & SETUP
+           ========================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg-body: #020617;        /* Slate 950 */
+            --bg-slide: #0f172a;       /* Slate 900 */
+            --bg-card: #1e293b;        /* Slate 800 */
+            --text-main: #f8fafc;      /* Brilliant white */
+            --text-muted: #cbd5e1;     /* Slate 300 */
+            --accent-primary: #10b981; /* Emerald 500 - Green for Growth/Trends */
+            --accent-secondary: #38bdf8;/* Sky 400 */
+            --accent-warning: #fbbf24; /* Amber 400 */
+            --border-color: #334155;   /* Slate 700 */
+        }
+
+        body {
+            background-color: var(--bg-body);
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+            padding: 40px 20px;
+            place-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-container {
+            background-color: var(--bg-slide);
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            min-height: 720px;
+            height: auto;
+            overflow: hidden;
+            padding: 50px 70px;
+            position: relative;
+            width: 100%;
+            max-width: 1280px;
+            color: var(--text-main);
+        }
+
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* =========================================
+           2. TYPOGRAPHY (LARGE FONTS)
+           ========================================= */
+        h1, h2, h3, h4 { font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; }
+        p, li { color: var(--text-muted); line-height: 1.6; font-weight: 400; }
+
+        .slide-container p { margin-bottom: 15px; font-size: 24px; }
+        .slide-container li { font-size: 24px; margin-bottom: 15px; }
+
+        .slide-title {
+            font-size: 46px;
+            margin-bottom: 35px;
+            color: var(--text-main);
+            border-left: 6px solid var(--accent-primary);
+            padding-left: 18px;
+            width: 100%;
+            display: block;
+        }
+
+        .highlight-green { color: var(--accent-primary); font-weight: 700; }
+        .highlight-gold { color: var(--accent-warning); font-weight: 700; }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* =========================================
+           3. LAYOUTS
+           ========================================= */
+        /* Bleed Image Right Layout (Cover) */
+        .slide-container.bleed-image-layout {
+            align-items: start;
+            display: grid;
+            gap: 0;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0;
+            background-color: var(--bg-slide);
+        }
+        .slide-container.bleed-image-layout > .content-container { padding: 70px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .slide-container.bleed-image-layout > .image-container { height: 100%; width: 100%; overflow: hidden; position: relative; }
+        .slide-container.bleed-image-layout img.bleed-image-side { height: 100%; min-height: 400px; width: 100%; object-fit: cover; display: block; }
+        .slide-container.bleed-image-layout .image-container::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 30%; height: 100%;
+            background: linear-gradient(to right, var(--bg-slide) 0%, transparent 100%);
+        }
+        .bleed-image-layout .slide-title { font-size: 54px; border-left: none; padding-left: 0; margin-bottom: 25px; line-height: 1.2; }
+        .bleed-image-layout .subtitle { font-size: 28px; color: var(--accent-primary); margin-bottom: 30px; font-weight: 500; }
+
+        /* Two Column / Text + Image */
+        .two-column { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; width: 100%; align-items: center; }
+        .two-column.reverse { grid-template-columns: 0.8fr 1.2fr; }
+        
+        .image-wrapper {
+            border-radius: 12px; height: 460px; width: 100%; overflow: hidden;
+            border: 1px solid var(--border-color); box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Tiled Content */
+        .tiled-content { display: flex; gap: 40px; justify-content: center; width: 100%; align-items: stretch; }
+        .tile {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-top: 5px solid var(--accent-primary); border-radius: 12px;
+            display: flex; flex-direction: column; flex: 1; padding: 40px;
+        }
+        .tile .icon { font-size: 50px; margin-bottom: 20px; color: var(--accent-primary); }
+        .tile h3 { font-size: 30px; margin-bottom: 20px; color: var(--text-main); }
+
+        /* Bullet List */
+        .bullet-list ul { list-style: none; margin: 0; padding: 0; }
+        .bullet-list li {
+            background-color: var(--bg-card); border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-warning); border-radius: 8px;
+            padding: 30px 40px 30px 90px; margin-bottom: 25px; position: relative;
+        }
+        .bullet-list i { color: var(--accent-warning); font-size: 40px; position: absolute; left: 30px; top: 35px; }
+        .bullet-list li strong { color: var(--text-main); font-size: 28px; display: block; margin-bottom: 10px; }
+
+        /* =========================================
+           4. RESPONSIVE DESIGN (Media Queries)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .slide-container { padding: 40px; }
+            .slide-container.bleed-image-layout { grid-template-columns: 1fr; }
+            .slide-container.bleed-image-layout > .content-container { padding: 40px; order: 2; }
+            .slide-container.bleed-image-layout > .image-container { order: 1; height: 350px; }
+            .slide-container.bleed-image-layout .image-container::after {
+                width: 100%; height: 40%; top: auto; bottom: 0;
+                background: linear-gradient(to top, var(--bg-slide) 0%, transparent 100%);
+            }
+            .bleed-image-layout .slide-title { font-size: 42px; }
+            
+            .two-column, .two-column.reverse { grid-template-columns: 1fr; gap: 30px; }
+            .two-column.reverse > div:first-child { order: 2; }
+            .two-column.reverse > div:last-child { order: 1; }
+            
+            .image-wrapper { height: 350px; }
+            .tiled-content { flex-direction: column; gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 20px 10px; gap: 20px; }
+            .slide-container { padding: 25px; min-height: auto; }
+            
+            .slide-title { font-size: 30px; margin-bottom: 20px; padding-left: 12px; border-left-width: 4px; }
+            .slide-container p, .slide-container li { font-size: 18px !important; }
+            .bleed-image-layout .subtitle { font-size: 20px; margin-bottom: 15px; }
+            
+            .bullet-list li { padding: 20px 20px 20px 60px; }
+            .bullet-list i { font-size: 26px; left: 15px; top: 25px; }
+            .bullet-list li strong { font-size: 22px; }
+            
+            .tile { padding: 25px; }
+            .tile h3 { font-size: 24px; margin-bottom: 10px; }
+            .tile .icon { font-size: 36px; margin-bottom: 15px; }
+            
+            .image-wrapper { height: 250px; }
+        }
+
+        /* =========================================
+           5. FIXED BANNER STYLES
+           ========================================= */
+        .fixed-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 40px;
+            border-bottom: 2px solid var(--accent-primary);
+        }
+
+        .banner-logo {
+            height: 55px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .banner-contact {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .banner-contact .name {
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .banner-contact .phone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--bg-slide);
+            background: var(--accent-warning);
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .banner-contact .phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Adjust body padding so top content doesn't get hidden under the fixed banner */
+        body {
+            padding-top: 120px; 
+        }
+
+        @media (max-width: 768px) {
+            .fixed-banner { padding: 10px 20px; }
+            .banner-logo { height: 40px; }
+            .banner-contact { font-size: 16px; gap: 15px; }
+            .banner-contact .phone { padding: 6px 15px; }
+            .banner-contact .name i { display: none; } /* hide icon on mobile to save space */
+            body { padding-top: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Fixed Contact Banner -->
+<div class="fixed-banner">
+    <div class="banner-left">
+        <img src="https://i.imgur.com/JygS0HP.png" alt="RE/MAX Logo" class="banner-logo" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/3/36/RE%2BMAX_logo.svg/1200px-RE%2BMAX_logo.svg.png';">
+    </div>
+    <div class="banner-contact">
+        <span class="name"><i class="fa-solid fa-user-tie" style="color: var(--accent-secondary);"></i> Sunny Chen</span>
+        <a href="tel:0450623588" class="phone"><i class="fa-solid fa-phone"></i> 0450 623 588</a>
+    </div>
+</div>
+
+<!-- Slide 1: Title -->
+<div class="slide-container bleed-image-layout" id="slide1">
+    <div class="content-container">
+        <h2 class="slide-title">The Australian Property Market Post-Tax Reform:<br><span style="color: var(--text-main);">4 Key</span> <span class="highlight-green">Future Trends</span></h2>
+        <div class="content-area">
+            <div class="bleed-text-side">
+                <p class="subtitle">Market Restructuring Under Negative Gearing & CGT Changes</p>
+                <p>Analysing how the new 2027 rules will redirect capital flow, and how developers and investors can strategically position themselves.</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" alt="Abstract upward trend lines blending into modern city buildings" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop">
+    </div>
+</div>
+
+<!-- Slide 2: Trend 1 -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Trend 1: A Tsunami of Capital into "New Builds"</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p style="font-size: 26px; margin-bottom: 25px;">A historic and drastic shift in investment sectors:</p>
+                <ul style="padding-left: 20px; list-style-type: disc;">
+                    <li><strong>The Only Tax Haven:</strong><br>Moving forward, only "New Builds" will retain the ability to negatively gear against high-income salaries and keep the option for the 50% CGT discount.</li>
+                    <li><strong>Surge in Land & Development Value:</strong><br>Chasing tax benefits, capital will pivot heavily towards House & Land Packages and Off-the-plan properties. Demand for land in new development areas will explode.</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img alt="New residential construction site frame" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2071&auto=format&fit=crop">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Trend 2 -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Trend 2: Established Housing Enters an "Ice Age"</h2>
+    <div class="content-area">
+        <div class="two-column reverse">
+            <div>
+                <div class="image-wrapper" style="border-color: #ef4444;">
+                    <img alt="Classic established residential house representing the locked secondary market" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop">
+                </div>
+            </div>
+            <div>
+                <p style="font-size: 26px; margin-bottom: 25px; color: #ef4444; font-weight: 700;">The "Lock-in Effect" of Grandfathering</p>
+                <ul style="padding-left: 20px; list-style-type: disc;">
+                    <li><strong>Landlords Reluctant to Sell:</strong><br>Established homes held before 12/05/2026 are protected by old rules. Selling means losing tax privileges on future secondary market purchases, causing investors to hold tight.</li>
+                    <li><strong>Plummeting Market Liquidity:</strong><br>Listing supply of established investment properties will shrink drastically. The buyer demographic will shift from "investors" purely to "owner-occupiers".</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Trend 3 -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Trend 3: Rent Inflation & Corporatisation</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile" style="border-top-color: var(--accent-warning);">
+                <div class="icon" style="color: var(--accent-warning);"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <h3>Upward Pressure on Rents</h3>
+                <p>New landlords buying established homes, unable to negatively gear against their salaries, will demand higher cash yields.</p>
+                <p>This lost tax benefit will ultimately be passed onto tenants, driving up prices across the entire rental market.</p>
+            </div>
+            <div class="tile" style="border-top-color: var(--accent-secondary);">
+                <div class="icon" style="color: var(--accent-secondary);"><i class="fa-solid fa-building-user"></i></div>
+                <h3>Corporatisation of Ownership</h3>
+                <p>Traditional "Mum & Dad investors" will gradually exit the market.</p>
+                <p>The rental market will increasingly be dominated by well-capitalised corporate entities and institutional investors focusing on Build-to-Rent projects.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Trend 4 -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Trend 4: The Fall of Family Trusts</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p style="font-size: 26px; margin-bottom: 25px;">The "De-trusting" Restructure of Investments:</p>
+                <ul style="padding-left: 20px; list-style-type: disc;">
+                    <li><strong>The Blow of the 30% Minimum Tax Rate:</strong><br>The loophole of distributing profits through discretionary trusts to avoid tax is forcefully closed.</li>
+                    <li><strong>Strong Return of Individual Ownership:</strong><br>To fully enjoy the negative gearing benefits of "New Builds", high-income earners will increasingly prefer to buy new properties directly under their <span class="highlight-green">own names</span>.</li>
+                    <li><strong>Asset Allocation Optimisation:</strong><br>The goal of property investment will shift from "creating losses for tax avoidance" to pursuing genuine "long-term Capital Growth".</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img alt="Document folder with tax papers being closed" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2111&auto=format&fit=crop">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Actionable Strategy -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Golden Strategies for Industry Professionals</h2>
+    <div class="content-area">
+        <p style="font-size: 26px; text-align: center; margin-bottom: 30px;">Market Response Plan for Land Development & Sales Teams:</p>
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-bullseye"></i>
+                    <strong>Amplify the "Tax Haven" Selling Point</strong>
+                    When marketing new developments like Everton Hills, "Retained Negative Gearing" and "CGT Discount Eligibility" will become more compelling core propositions than location alone.
+                </li>
+                <li>
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <strong>Leverage the Countdown to 2027</strong>
+                    Frame the July 1, 2027 start date as the "last chance to get on board", accelerating the push for investors to channel funds into your new build projects.
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
